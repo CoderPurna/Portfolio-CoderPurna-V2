@@ -1,0 +1,53 @@
+import {
+  BriefcaseBusinessIcon,
+  CodeXmlIcon,
+  LightbulbIcon,
+} from "lucide-react";
+
+import { UTM_PARAMS } from "@/config/site";
+import { addQueryParams } from "@/utils/url";
+
+import {
+  IntroItem,
+  IntroItemContent,
+  IntroItemIcon,
+  IntroItemLink,
+} from "./intro-item";
+
+export function JobItem({
+  title,
+  company,
+  website,
+}: {
+  title: string;
+  company: string;
+  website: string;
+}) {
+  return (
+    <IntroItem className="sm:col-span-2">
+      <IntroItemIcon>{getJobIcon(title)}</IntroItemIcon>
+
+      <IntroItemContent>
+        {title} <span aria-label="at">@</span>
+        <IntroItemLink
+          className="ml-0.5"
+          href={addQueryParams(website, UTM_PARAMS)}
+        >
+          {company}
+        </IntroItemLink>
+      </IntroItemContent>
+    </IntroItem>
+  );
+}
+
+function getJobIcon(title: string) {
+  if (/(developer|engineer)/i.test(title)) {
+    return <CodeXmlIcon />;
+  }
+
+  if (/(founder|co-founder)/i.test(title)) {
+    return <LightbulbIcon />;
+  }
+
+  return <BriefcaseBusinessIcon />;
+}
