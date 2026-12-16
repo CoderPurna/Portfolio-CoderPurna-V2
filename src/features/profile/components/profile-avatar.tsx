@@ -12,11 +12,11 @@ import { cn } from "@/lib/utils";
 const glitchSound = "https://assets.codernandan.in/audio/ui-sounds/glitch.wav";
 
 export function ProfileAvatar() {
-  const [color, setColor] = useState(false);
+  const [showPhoto, setShowPhoto] = useState(false);
   const [glitching, setGlitching] = useState(false);
 
   const toggleAvatar = useCallback(() => {
-    setColor((previous) => !previous);
+    setShowPhoto((previous) => !previous);
     setGlitching(!window.matchMedia("(prefers-reduced-motion: reduce)").matches);
     soundManager.playAudio(glitchSound);
   }, []);
@@ -43,18 +43,23 @@ export function ProfileAvatar() {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [toggleAvatar]);
 
+  const avatar = USER.avatars[showPhoto ? 1 : 0];
   const imageProps = {
-    src: USER.avatar,
+    src: avatar.src,
     fill: true,
     sizes: "(min-width: 640px) 160px, 92px",
+    className: "object-cover object-top",
+    style: avatar.zoom
+      ? { transform: `scale(${avatar.zoom})`, transformOrigin: avatar.origin }
+      : undefined,
   } as const;
 
   return (
     <SimpleTooltip content={<>Toggle avatar <kbd className="ml-1">P</kbd></>}>
       <button
         type="button"
-        aria-label="Toggle avatar color"
-        aria-pressed={color}
+        aria-label="Toggle avatar"
+        aria-pressed={showPhoto}
         aria-keyshortcuts="P"
         onClick={toggleAvatar}
         className="group relative m-2 size-23 cursor-pointer rounded-full outline-offset-4 focus-visible:outline-2 focus-visible:outline-ring sm:-mx-px sm:my-0 sm:size-40"
@@ -69,23 +74,22 @@ export function ProfileAvatar() {
             <Image
               {...imageProps}
               alt={USER.displayName}
-              priority
-              className={cn("object-cover", !color && "grayscale")}
+              priority={!showPhoto}
             />
             {glitching && (
               <>
                 <span className="avatar-glitch-layer avatar-glitch-r" aria-hidden="true">
-                  <Image {...imageProps} alt="" className="object-cover" />
+                  <Image {...imageProps} alt="" />
                 </span>
                 <span className="avatar-glitch-layer avatar-glitch-c" aria-hidden="true">
-                  <Image {...imageProps} alt="" className="object-cover" />
+                  <Image {...imageProps} alt="" />
                 </span>
               </>
             )}
           </span>
         </span>
         <span className="pointer-events-none absolute right-1 bottom-1 grid size-7 place-items-center rounded-full border border-edge bg-background text-foreground sm:right-2 sm:bottom-2" aria-hidden="true">
-          <Icons.contrast className={cn("size-4", color && "rotate-180")} />
+          <Icons.contrast className={cn("size-4", showPhoto && "rotate-180")} />
         </span>
       </button>
     </SimpleTooltip>

@@ -1,3 +1,5 @@
+const defaultAvatar = "/avatar-illustration.png";
+
 export const USER = {
   firstName: "Purnabrata",
   lastName: "Dey",
@@ -10,7 +12,7 @@ export const USER = {
     "Creator of CoderArena",
     "Open Source Developer",
   ],
-  address: "Digha, West Bengal, India",
+  address: "Kolkata, West Bengal, India",
   timeZone: "Asia/Kolkata",
   phoneNumber: process.env.NEXT_PUBLIC_CONTACT_PHONE_BASE64,
   email: "Y29kZXJwdXJuYUBnbWFpbC5jb20=",
@@ -27,9 +29,12 @@ export const USER = {
 I created [CoderArena](https://coderarena.tech) to help developers practice coding, prepare for technical interviews, and track their progress.
 
 I'm exploring system design, scalable architecture, and open-source development. I speak English, Bengali, and Hindi.`,
-  avatar: "/avatar.webp",
-  avatars: [{ src: "/avatar.webp" }] as { src: string; zoom?: number; origin?: string }[],
-  ogImage: "/avatar.webp",
+  avatar: defaultAvatar,
+  avatars: [
+    { src: defaultAvatar },
+    { src: "/avatar-photo.jpg", zoom: 1.65, origin: "50% 36%" },
+  ] as { src: string; zoom?: number; origin?: string }[],
+  ogImage: defaultAvatar,
   namePronunciationUrl: process.env.NEXT_PUBLIC_NAME_PRONUNCIATION_URL || "/audio/purnabrata-dey-en-in.wav",
   galleryImages: [] as { src: string; alt: string }[],
   keywords: "Purnabrata Dey, CoderPurna, Full-Stack Engineer, CoderArena",
