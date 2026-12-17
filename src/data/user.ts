@@ -5,7 +5,7 @@ export const USER = {
   lastName: "Dey",
   displayName: "Purnabrata Dey",
   username: "CoderPurna",
-  jobTitle: "Full-Stack Engineer",
+  jobTitle: " Full Stack Developer & AI Engineer",
   bio: "Full-Stack Engineer and creator of CoderArena.",
   flipSentences: [
     "Full-Stack Engineer",

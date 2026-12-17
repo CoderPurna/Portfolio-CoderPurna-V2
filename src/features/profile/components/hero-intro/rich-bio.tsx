@@ -1,9 +1,9 @@
 import type { IconType } from "react-icons";
 import {
   SiExpress,
+  SiFastapi,
   SiMongodb,
   SiNextdotjs,
-  SiNodedotjs,
   SiPostgresql,
   SiReact,
 } from "react-icons/si";
@@ -29,10 +29,10 @@ const TECH = {
     href: "https://expressjs.com/",
     icon: SiExpress,
   },
-  node: {
-    name: "Node.js",
-    href: "https://nodejs.org/",
-    icon: SiNodedotjs,
+  fastapi: {
+    name: "FastAPI",
+    href: "https://fastapi.tiangolo.com/",
+    icon: SiFastapi,
   },
   nextjs: {
     name: "Next.js",
@@ -95,8 +95,7 @@ export function RichBio() {
           {USER.jobTitle}
           <RoleUnderline />
         </span>{" "}
-        with 4+ years of experience building scalable web applications, from
-        the first interface to deployment.
+        with 2+ years of experience, known for bridging creative UI with scalable backends and taking ownership from concept to deployment.
       </p>
 
       <p>
@@ -116,9 +115,9 @@ export function RichBio() {
 
       <p className="leading-loose">
         I use <TechToken tech={TECH.react} /> to build frontends,{" "}
-        <TechToken tech={TECH.node} /> and <TechToken tech={TECH.express} />{" "}
-        for backends, and <TechToken tech={TECH.nextjs} /> for full-stack apps.
-        For data storage, I work with{" "}
+        <TechToken tech={TECH.express} /> and <TechToken tech={TECH.fastapi} />{" "}
+        for backends, <TechToken tech={TECH.nextjs} /> to create complete
+        full-stack web apps, and by using modern databases like{" "}
         <TechToken tech={TECH.postgres} /> and <TechToken tech={TECH.mongodb} />
         .
       </p>

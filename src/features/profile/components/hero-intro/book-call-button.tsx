@@ -10,15 +10,26 @@ import {
   DialogDescription,
   DialogHeader,
   DialogTitle,
+  DialogTrigger,
 } from "@/components/ui/dialog";
 import { ctaConfig } from "@/config/cta";
+import { USER } from "@/data/user";
 import { useHapticFeedback } from "@/hooks/use-haptic-feedback";
+import { useIsClient } from "@/hooks/use-is-client";
+import { decodeEmail } from "@/utils/string";
+
+const bookButtonClassName =
+  "rounded-[9px] bg-[#494d57] text-white ring-1 ring-border ring-offset-2 ring-offset-background hover:bg-[#494d57] dark:bg-[#494d57] dark:text-white dark:hover:bg-[#494d57]";
 
 export function BookCallButton() {
   const { triggerHaptic, isMobile } = useHapticFeedback();
-  const [showCalPopup, setShowCalPopup] = useState(false);
+  const isClient = useIsClient();
+  const [open, setOpen] = useState(false);
+  const { calLink } = ctaConfig;
 
   useEffect(() => {
+    if (!calLink) return;
+
     const cal = async () => {
       try {
         const calApi = await getCalApi();
@@ -26,7 +37,7 @@ export function BookCallButton() {
           calApi("on", {
             action: "bookingSuccessful",
             callback: () => {
-              setShowCalPopup(false);
+              setOpen(false);
             },
           });
         }
@@ -35,48 +46,63 @@ export function BookCallButton() {
       }
     };
     cal();
-  }, []);
+  }, [calLink]);
 
-  const handleClick = () => {
-    if (isMobile()) {
+  const handleOpenChange = (nextOpen: boolean) => {
+    if (nextOpen && isMobile()) {
       triggerHaptic("medium");
     }
-    setShowCalPopup(true);
+    setOpen(nextOpen);
   };
 
   return (
-    <>
-      <Button
-        className="rounded-[9px] bg-[#494d57] text-white ring-1 ring-border ring-offset-2 ring-offset-background hover:bg-[#494d57] dark:bg-[#494d57] dark:text-white dark:hover:bg-[#494d57]"
-        onClick={handleClick}
+    <Dialog open={open} onOpenChange={handleOpenChange}>
+      <DialogTrigger asChild>
+        <Button type="button" className={bookButtonClassName}>
+          <CalendarIcon />
+          Book an intro call
+        </Button>
+      </DialogTrigger>
+
+      <DialogContent
+        className={
+          calLink
+            ? "max-h-[calc(100dvh-2rem)] overflow-y-auto sm:max-w-[min(70rem,calc(100%-2rem))]"
+            : "max-h-[calc(100dvh-2rem)] overflow-y-auto"
+        }
       >
-        <CalendarIcon />
-        Book an intro call
-      </Button>
+        <DialogHeader className="pr-6 text-left">
+          <DialogTitle>Book a meeting</DialogTitle>
+          <DialogDescription>
+            {calLink
+              ? "Choose an available time for an intro call."
+              : "Email me a few times that work for you, along with your time zone."}
+          </DialogDescription>
+        </DialogHeader>
 
-      <Dialog open={showCalPopup} onOpenChange={setShowCalPopup}>
-        <DialogContent className="max-h-[90vh] max-w-[calc(100vw-2rem)] overflow-hidden sm:max-w-[calc(100vw-4rem)] md:max-w-4xl">
-          <DialogHeader>
-            <DialogTitle>Book a Meeting</DialogTitle>
-            <DialogDescription>
-              Schedule a time to connect and discuss opportunities
-            </DialogDescription>
-          </DialogHeader>
-
-          <div className="max-h-[calc(90vh-220px)] overflow-y-auto rounded-lg">
+        {calLink ? (
+          <div className="min-w-0 overflow-hidden rounded-lg border border-border">
             <Cal
-              calLink={ctaConfig.calLink}
-              config={{
-                name: "Portfolio Visitor",
-                email: "",
-                notes: "Booked from portfolio website",
-              }}
-              className="h-[500px] w-full rounded-lg"
+              calLink={calLink}
+              config={{ layout: "month_view" }}
+              className="min-h-[34rem] w-full"
             />
           </div>
-        </DialogContent>
-      </Dialog>
-    </>
+        ) : (
+          <Button className="justify-self-start" asChild>
+            <a
+              href={
+                isClient
+                  ? `mailto:${decodeEmail(USER.email)}?subject=Intro%20call%20request`
+                  : "#"
+              }
+            >
+              Request an intro call by email
+            </a>
+          </Button>
+        )}
+      </DialogContent>
+    </Dialog>
   );
 }
 

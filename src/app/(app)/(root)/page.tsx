@@ -14,7 +14,6 @@ import { HeroDimension } from "@/features/profile/components/hero-dimension";
 import { Overview } from "@/features/profile/components/overview";
 import { ProfileHeader } from "@/features/profile/components/profile-header";
 import { Projects } from "@/features/profile/components/projects";
-import { SocialLinks } from "@/features/profile/components/social-links";
 import { TeckStack } from "@/features/profile/components/teck-stack";
 import { CERTIFICATIONS } from "@/features/profile/data/certifications";
 
@@ -35,11 +34,10 @@ export default function Page() {
         <ProfileHeader />
         <Separator measure />
         <Overview />
-        <SocialLinks />
-        <GitHubContributions />
         <Separator />
 
         <About />
+        <GitHubContributions />
         <Separator />
 
         {getAllPosts().length > 0 && (

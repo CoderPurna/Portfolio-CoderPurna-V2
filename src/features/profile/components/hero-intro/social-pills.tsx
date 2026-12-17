@@ -1,9 +1,23 @@
 "use client";
 
-import { MapPinIcon } from "lucide-react";
+import {
+  BookOpenIcon,
+  ChevronDownIcon,
+  ContactIcon,
+  MapPinIcon,
+  PaperclipIcon,
+} from "lucide-react";
+import Link from "next/link";
 
 import { Icons } from "@/components/icons";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Button } from "@/components/ui/button";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import { Tooltip } from "@/components/ui/tooltip-card";
 import { USER } from "@/data/user";
 import { useGitHubProfile } from "@/hooks/use-github-profile";
@@ -13,8 +27,8 @@ import type { HeroSocial, HeroSocialStat } from "../../data/hero";
 import { HERO_SOCIALS } from "../../data/hero";
 
 const pillClassName = cn(
-  "inline-flex h-8 cursor-pointer items-center gap-2 rounded-lg border border-border bg-secondary/50 px-3 text-sm font-medium",
-  "transition-colors hover:bg-secondary"
+  "inline-flex h-9 items-center gap-2 rounded-full border border-border bg-secondary/50 px-3 text-sm font-medium",
+  "transition-colors hover:bg-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
 );
 
 function ProfileCardLayout({
@@ -112,7 +126,7 @@ function SocialPill({ social }: { social: HeroSocial }) {
       target="_blank"
       rel="noopener"
     >
-      <Icon className="size-4" />
+      <Icon className="size-4" aria-hidden />
       {social.label}
     </a>
   );
@@ -131,6 +145,38 @@ export function SocialPills() {
         <SocialPill key={social.label} social={social} />
       ))}
 
+      <a
+        className={pillClassName}
+        href="https://drive.google.com/file/d/16O18jWi3P5hCUcPSlZE8iGRQqirH7bjW/view?usp=sharing"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <PaperclipIcon className="size-4" aria-hidden />
+        Resume
+      </a>
+
+      <DropdownMenu>
+        <DropdownMenuTrigger asChild>
+          <Button type="button" variant="outline" className="h-9 rounded-full px-3 shadow-none">
+            More
+            <ChevronDownIcon aria-hidden />
+          </Button>
+        </DropdownMenuTrigger>
+        <DropdownMenuContent align="start">
+          <DropdownMenuItem asChild>
+            <Link href="/blog">
+              <BookOpenIcon aria-hidden />
+              Read my blog
+            </Link>
+          </DropdownMenuItem>
+          <DropdownMenuItem asChild>
+            <a href="/vcard">
+              <ContactIcon aria-hidden />
+              Download contact card
+            </a>
+          </DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
     </div>
   );
 }
